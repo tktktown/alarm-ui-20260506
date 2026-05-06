@@ -1,0 +1,314 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #4a6fa5;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* 時計 */
+.clock-section {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.current-time {
+  font-size: 4rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #1a1a2e;
+  line-height: 1;
+}
+
+.current-date {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* アラーム追加フォーム */
+.add-alarm-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.add-alarm-section h2,
+.alarm-list-section h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #888;
+  margin-bottom: 14px;
+}
+
+.alarm-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.alarm-form input[type="time"] {
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.alarm-form input[type="time"]:focus {
+  border-color: #4a6fa5;
+}
+
+.alarm-form input[type="text"] {
+  flex: 1 1 120px;
+  padding: 10px 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.alarm-form input[type="text"]:focus {
+  border-color: #4a6fa5;
+}
+
+.btn-add {
+  padding: 10px 20px;
+  background: #4a6fa5;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-add:hover { background: #3a5a8f; }
+.btn-add:active { transform: scale(0.97); }
+
+/* アラーム一覧 */
+.alarm-list-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.alarm-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f8f9fb;
+  border: 1.5px solid #e8eaf0;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.alarm-item.off {
+  opacity: 0.5;
+}
+
+.alarm-item.ringing {
+  border-color: #e74c3c;
+  background: #fff5f5;
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.3); }
+  to   { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
+}
+
+.alarm-time-text {
+  font-size: 1.5rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  min-width: 70px;
+}
+
+.alarm-label-text {
+  flex: 1;
+  font-size: 0.9rem;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* トグルスイッチ */
+.toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #ccc;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: #4a6fa5;
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover { color: #e74c3c; }
+
+.empty-message {
+  text-align: center;
+  color: #bbb;
+  font-size: 0.9rem;
+  padding: 16px 0 4px;
+}
+
+/* アラーム発火オーバーレイ */
+.alarm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.alarm-overlay.hidden {
+  display: none;
+}
+
+.alarm-modal {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+  animation: modal-in 0.3s ease;
+}
+
+@keyframes modal-in {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.alarm-icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%,100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+
+.overlay-time {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 6px;
+}
+
+.overlay-label {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.btn-dismiss {
+  padding: 12px 40px;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-dismiss:hover { background: #c0392b; }
+.btn-dismiss:active { transform: scale(0.97); }
+
+@media (max-width: 400px) {
+  .current-time { font-size: 3rem; }
+  .alarm-form { flex-direction: column; }
+  .btn-add { width: 100%; }
+}

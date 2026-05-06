@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alarm Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Alarm Clock</h1>
+    </header>
+
+    <section class="clock-section">
+      <div id="current-time" class="current-time">00:00:00</div>
+      <div id="current-date" class="current-date"></div>
+    </section>
+
+    <section class="add-alarm-section">
+      <h2>アラームを追加</h2>
+      <form id="alarm-form" class="alarm-form">
+        <input type="time" id="alarm-time" required>
+        <input type="text" id="alarm-label" placeholder="ラベル（任意）" maxlength="30">
+        <button type="submit" class="btn-add">追加</button>
+      </form>
+    </section>
+
+    <section class="alarm-list-section">
+      <h2>アラーム一覧</h2>
+      <ul id="alarm-list" class="alarm-list"></ul>
+      <p id="empty-message" class="empty-message">アラームはまだありません</p>
+    </section>
+  </div>
+
+  <div id="alarm-overlay" class="alarm-overlay hidden">
+    <div class="alarm-modal">
+      <div class="alarm-icon">⏰</div>
+      <p id="overlay-label" class="overlay-label"></p>
+      <p id="overlay-time" class="overlay-time"></p>
+      <button id="dismiss-btn" class="btn-dismiss">停止</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
